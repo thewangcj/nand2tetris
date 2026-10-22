@@ -18,5 +18,11 @@ CHIP DMux8Way {
     OUT a, b, c, d, e, f, g, h;
 
     PARTS:
-    //// Replace this comment with your code.
+    DMux(in=in, sel=sel[2], a=abcdGroup, b=efghGroup);
+    DMux(in=abcdGroup, sel=sel[1], a=abGroup, b=cdGroup);
+    DMux(in=abGroup, sel=sel[0], a=a, b=b);
+    DMux(in=cdGroup, sel=sel[0], a=c, b=d);
+    DMux(in=efghGroup, sel=sel[1], a=efGroup, b=ghGroup);
+    DMux(in=efGroup, sel=sel[0], a=e, b=f);
+    DMux(in=ghGroup, sel=sel[0], a=g, b=h);
 }

@@ -12,7 +12,13 @@
 CHIP Mux4Way16 {
     IN a[16], b[16], c[16], d[16], sel[2];
     OUT out[16];
-    
+
     PARTS:
-    //// Replace this comment with your code.
+    // sel 写作 sel[1]sel[0]：高位选 ab/cd 组，低位选组内的 a/b 或 c/d。
+    // 四路汇合为一路：第一层用低位分别选出每组的候选值。
+    // “先后”指信号经过的电路层次，HDL 各行描述的硬件同时存在。
+    Mux16(a=a, b=b, sel=sel[0], out=abSelected);
+    Mux16(a=c, b=d, sel=sel[0], out=cdSelected);
+    // 第二层用高位选择最终输出：0 选 ab 组，1 选 cd 组。
+    Mux16(a=abSelected, b=cdSelected, sel=sel[1], out=out);
 }

@@ -20,5 +20,10 @@ CHIP Mux8Way16 {
     OUT out[16];
 
     PARTS:
-    //// Replace this comment with your code.
+    // 低两位分别从 a~d、e~h 中选择候选值。
+    Mux4Way16(a=a, b=b, c=c, d=d, sel=sel[0..1], out=abcdSelected);
+    Mux4Way16(a=e, b=f, c=g, d=h, sel=sel[0..1], out=efghSelected);
+
+    // 最高位决定采用哪组的结果。
+    Mux16(a=abcdSelected, b=efghSelected, sel=sel[2], out=out);
 }

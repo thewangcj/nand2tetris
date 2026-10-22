@@ -5,11 +5,17 @@
 /** 
  * Multiplexor:
  * if (sel = 0) out = a, else out = b
+ * out = (a ∧ ¬sel) + (b ∧ sel)
  */
 CHIP Mux {
     IN a, b, sel;
     OUT out;
 
     PARTS:
-    //// Replace this comment with your code.
+    Not(in=sel, out=notSel);
+
+    And(a=a,    b=notSel, out=aAndNotSel);
+    And(a=b,    b=sel,    out=bAndSel);
+
+    Or(a=aAndNotSel, b=bAndSel, out=out);
 }

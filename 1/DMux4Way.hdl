@@ -5,7 +5,7 @@
 /**
  * 4-way demultiplexor:
  * [a, b, c, d] = [in, 0, 0, 0] if sel = 00
- *                [0, in, 0, 0] if sel = 01
+ *                [0, in, 0, 0] if sel = 01 这里 sel[1] 是 0
  *                [0, 0, in, 0] if sel = 10
  *                [0, 0, 0, in] if sel = 11
  */
@@ -14,5 +14,12 @@ CHIP DMux4Way {
     OUT a, b, c, d;
 
     PARTS:
-    //// Replace this comment with your code.
+    // sel 写作 sel[1]sel[0]：高位选 ab/cd 组，低位选组内的 a/b 或 c/d。
+    // 一路分流为四路：第一层用高位将输入送到 ab 组或 cd 组。
+    // 信号流向与 Mux4Way16 的汇合相反，因此这里先经过高位控制的层。
+    // “先后”指信号经过的电路层次，HDL 各行描述的硬件同时存在。
+    DMux(in=in, sel=sel[1], a=abGroup, b=cdGroup);
+    // 第二层用低位将输入送到选中组的具体输出：0 选前者，1 选后者。
+    DMux(in=abGroup, sel=sel[0], a=a, b=b);
+    DMux(in=cdGroup, sel=sel[0], a=c, b=d);
 }
