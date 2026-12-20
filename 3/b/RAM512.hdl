@@ -13,5 +13,20 @@ CHIP RAM512 {
     OUT out[16];
 
     PARTS:
-    //// Replace this comment with your code.
+    DMux8Way(in=load, sel=address[6..8],
+        a=bank0Load, b=bank1Load, c=bank2Load, d=bank3Load,
+        e=bank4Load, f=bank5Load, g=bank6Load, h=bank7Load);
+
+    RAM64(in=in, load=bank0Load, address=address[0..5], out=bank0Out);
+    RAM64(in=in, load=bank1Load, address=address[0..5], out=bank1Out);
+    RAM64(in=in, load=bank2Load, address=address[0..5], out=bank2Out);
+    RAM64(in=in, load=bank3Load, address=address[0..5], out=bank3Out);
+    RAM64(in=in, load=bank4Load, address=address[0..5], out=bank4Out);
+    RAM64(in=in, load=bank5Load, address=address[0..5], out=bank5Out);
+    RAM64(in=in, load=bank6Load, address=address[0..5], out=bank6Out);
+    RAM64(in=in, load=bank7Load, address=address[0..5], out=bank7Out);
+
+    Mux8Way16(a=bank0Out, b=bank1Out, c=bank2Out, d=bank3Out,
+        e=bank4Out, f=bank5Out, g=bank6Out, h=bank7Out,
+        sel=address[6..8], out=out);
 }

@@ -12,7 +12,12 @@
 CHIP PC {
     IN in[16],inc, load, reset;
     OUT out[16];
-    
+
     PARTS:
-    //// Replace this comment with your code.
+    Inc16(in = currentValue, out = incrementedValue);
+    Mux16(a = currentValue, b = incrementedValue, sel = inc, out = valueAfterInc);
+    Mux16(a = valueAfterInc, b = in, sel = load, out = valueAfterLoad);
+    Mux16(a = valueAfterLoad, b = false, sel = reset, out = nextValue);
+
+    Register(in = nextValue, load = true, out = out, out = currentValue);
 }

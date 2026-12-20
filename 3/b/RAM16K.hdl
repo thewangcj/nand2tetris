@@ -13,5 +13,14 @@ CHIP RAM16K {
     OUT out[16];
 
     PARTS:
-    //// Replace this comment with your code.
+    DMux4Way(in=load, sel=address[12..13],
+        a=bank0Load, b=bank1Load, c=bank2Load, d=bank3Load);
+
+    RAM4K(in=in, load=bank0Load, address=address[0..11], out=bank0Out);
+    RAM4K(in=in, load=bank1Load, address=address[0..11], out=bank1Out);
+    RAM4K(in=in, load=bank2Load, address=address[0..11], out=bank2Out);
+    RAM4K(in=in, load=bank3Load, address=address[0..11], out=bank3Out);
+
+    Mux4Way16(a=bank0Out, b=bank1Out, c=bank2Out, d=bank3Out,
+        sel=address[12..13], out=out);
 }
